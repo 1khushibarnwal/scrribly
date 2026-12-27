@@ -10,14 +10,17 @@ export async function getAllNotes(req, res) {
 
     const filter = { user: req.user._id };
 
-    if (search && search.trim()) {
+    if (typeof search === "string" && search.trim()) {
+      // treat the search text literally, not as a regex pattern
+      const safe = search.trim().replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
       filter.$or = [
-        { title: { $regex: search.trim(), $options: "i" } },
-        { content: { $regex: search.trim(), $options: "i" } },
+        { title: { $regex: safe, $options: "i" } },
+        { content: { $regex: safe, $options: "i" } },
       ];
     }
 
-    if (tag && tag.trim()) {
+    if (typeof tag === "string" && tag.trim()) {
       filter.tags = tag.trim();
     }
 
