@@ -2,10 +2,10 @@ import ratelimit from "../config/upstash.js";
 
 const rateLimiter = async (req, res, next) => {
   try {
-    console.log(req.ip, "|", req.headers["x-forwarded-for"]);
     const { success } = await ratelimit.limit(req.ip);
 
     if (!success) {
+      console.log("Rate limit exceeded:", req.method, req.path);
       return res.status(429).json({
         message: "Too many requests, please try again later",
       });
