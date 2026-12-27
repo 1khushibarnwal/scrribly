@@ -24,6 +24,8 @@ app.use(
 
 app.use(cookieParser());
 app.use(express.json());
+
+app.set("trust proxy", 1);
 app.use(rateLimiter);
 
 app.use("/api/public", publicRoutes);
