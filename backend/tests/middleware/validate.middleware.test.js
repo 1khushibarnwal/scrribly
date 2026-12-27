@@ -30,9 +30,11 @@ describe("validate middleware", () => {
 
     const next = vi.fn();
 
+    const originalBody = req.body;
+
     validate(schema)(req, res, next);
 
-    expect(schema.safeParse).toHaveBeenCalledWith(req.body);
+    expect(schema.safeParse).toHaveBeenCalledWith(originalBody);
 
     expect(req.body).toEqual(parsedData);
 
