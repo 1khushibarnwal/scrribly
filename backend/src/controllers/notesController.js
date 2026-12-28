@@ -150,7 +150,7 @@ export async function toggleShare(req, res) {
     if (!note) return res.status(404).json({ message: "Note not found" });
 
     if (note.shareToken) {
-      note.shareToken = null; // disable sharing
+      note.shareToken = undefined;
     } else {
       note.shareToken = crypto.randomBytes(16).toString("hex");
     }

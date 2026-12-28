@@ -13,7 +13,17 @@ export const AuthProvider = ({ children }) => {
   tokenRef.current = accessToken;
 
   useEffect(() => {
-    setupInterceptor(() => tokenRef.current);
+    setupInterceptor(
+      () => tokenRef.current,
+      (token) => {
+        tokenRef.current = token; // so the retried request uses the new token
+        setAccessToken(token);
+      },
+      () => {
+        setUser(null);
+        setAccessToken(null);
+      },
+    );
   }, []);
 
   // On first load, try to restore session using the httpOnly refresh cookie
